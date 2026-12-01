@@ -1,0 +1,26 @@
+{
+  "id": "hati-linkedin",
+  "nome": "HATI Defense & Security",
+  "handle": "joaoururahy",
+  "site": "HatiDefense.com",
+  "idioma": "en",
+  "rodape": "HATI Defense & Security · HatiDefense.com",
+  "tagline": "",
+  "assinatura": "João Ururahy · Operational reading",
+  "cta_fixo": "Know HATI Defense & Security solutions now at HatiDefense.com",
+  "logo": "logo.svg",
+  "avatar": "avatar.png",
+  "fontes": {
+    "titulo": "Montserrat",
+    "corpo": "Inter"
+  },
+  "cores": {
+    "primaria": "#723030",
+    "acento": "#9E5555",
+    "escura": "#4A1E1E",
+    "fundo": "#0A0606",
+    "ouro": "#F2C94C",
+    "cinza": "#D9D9D9"
+  },
+  "gerador_imagens": "higgsfield"
+}

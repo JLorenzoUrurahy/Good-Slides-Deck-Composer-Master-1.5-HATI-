@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identidade dos perfis — Carrossel</title>
+<link id="gf" rel="stylesheet" href="">
+<style>
+:root{--ink:#ECE7E4;--mute:#9A8F8B;--line:#2A2020;--panel:#151010;--page:#0B0808;--hi:#9E5555;--ok:#6FBF8B;--bad:#E07A6A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 90px}
+h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
+.sub{color:var(--mute);font-size:13px;margin-top:2px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) 340px}.side{position:sticky;top:18px;align-self:start}}
+header{grid-column:1/-1}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+section h2{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--hi);margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+input[type=text],input[type=url],select{width:100%;background:#0E0A0A;border:1px solid var(--line);color:var(--ink);
+  border-radius:7px;padding:9px 10px;font:inherit;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>input{flex:1 1 180px}
+button{font:inherit;font-weight:600;border-radius:7px;border:1px solid var(--line);background:#1E1616;color:var(--ink);
+  padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--hi)}
+button.primary{background:var(--hi);border-color:var(--hi);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;font-weight:500}
+.chip.on{background:var(--hi);border-color:var(--hi);color:#fff}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.msg{font-size:13px;margin-top:10px;white-space:pre-line}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.swatches{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.sw{display:flex;gap:8px;align-items:center}
+.sw input[type=color]{width:42px;height:38px;padding:0;border:1px solid var(--line);border-radius:7px;background:none;flex:0 0 42px}
+.sw input[type=text]{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.cands{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cand{width:28px;height:28px;border-radius:6px;border:1px solid #000;padding:0}
+.thumb{height:54px;max-width:170px;background:#0E0A0A;border:1px dashed var(--line);border-radius:7px;padding:6px;object-fit:contain}
+.thumb.round{width:54px;border-radius:50%;object-fit:cover;padding:0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(11,8,8,.94);border-top:1px solid var(--line);padding:12px 16px;
+  display:flex;gap:12px;align-items:center;justify-content:center;z-index:5}
+.bar .msg{margin:0}
+/* preview */
+.pv{width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;position:relative;background:var(--c-bg,#0A0606);
+  border:1px solid var(--line)}
+.pv::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 80% 0%,color-mix(in srgb,var(--c-ac) 26%,transparent),transparent 60%),
+  linear-gradient(165deg,color-mix(in srgb,var(--c-dk) 55%,transparent),transparent 55%)}
+.pv>*{position:relative}
+.pv img.lg{position:absolute;top:6%;left:8%;height:11%;max-width:55%;object-fit:contain;object-position:left center}
+.pv .body{position:absolute;left:8%;right:8%;bottom:11%;display:flex;flex-direction:column;gap:8px}
+.pv .tag{align-self:flex-start;font:700 9px/1 var(--f-t),sans-serif;letter-spacing:2.2px;text-transform:uppercase;
+  color:var(--c-ac);border:1px solid var(--c-pr);padding:5px 8px}
+.pv h3{font:800 23px/1.12 var(--f-t),sans-serif;letter-spacing:-.4px;color:#fff}
+.pv p{font:400 12px/1.5 var(--f-b),sans-serif;color:var(--c-gr)}
+.pv .btn{align-self:flex-start;font:800 10px/1 var(--f-t),sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff;
+  padding:9px 13px;border-radius:4px;background:linear-gradient(165deg,var(--c-dk),var(--c-pr) 50%,var(--c-ac))}
+.pv .ft{position:absolute;left:8%;bottom:3.4%;font:400 10px/1 var(--f-b),sans-serif;color:var(--c-gr);opacity:.7}
+.pv .gold{color:var(--c-go)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Identidade dos perfis</h1>
+    <div class="sub">Logo, @usuario, fontes e paleta de cada perfil. O gerador de carrossel lê estes dados.</div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Perfis</h2>
+      <div class="chips" id="lista"></div>
+    </section>
+
+    <section>
+      <h2>Auto-detectar</h2>
+      <label for="url">URL do site</label>
+      <div class="row">
+        <input type="url" id="url" placeholder="https://seusite.com">
+        <button id="btUrl">Detectar pelo site</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <input type="file" id="print" accept="image/png,image/jpeg,image/webp" hidden>
+        <button id="btPrint">Detectar por um print</button>
+        <span class="hint" style="margin:0">Pelo site saem nome, @, fontes, cores e logo. Pelo print, só as cores.</span>
+      </div>
+      <div class="msg" id="msgDet"></div>
+      <div class="cands" id="cands"></div>
+    </section>
+
+    <section>
+      <h2>Identidade</h2>
+      <div class="grid">
+        <div><label for="nome">Nome da marca</label><input type="text" id="nome"></div>
+        <div><label for="handle">@usuario</label><input type="text" id="handle" placeholder="joaoururahy"></div>
+        <div><label for="id">Identificador do perfil</label><input type="text" id="id" placeholder="joao-instagram"></div>
+        <div><label for="site">Site</label><input type="text" id="site" placeholder="HatiDefense.com"></div>
+        <div><label for="rodape">Rodapé dos slides</label><input type="text" id="rodape" placeholder="@usuario · site.com"></div>
+        <div><label for="tagline">Tagline do último slide</label><input type="text" id="tagline"></div>
+        <div><label for="assinatura">Assinatura da análise pessoal</label><input type="text" id="assinatura"></div>
+        <div><label for="cta_fixo">CTA fixo (opcional)</label><input type="text" id="cta_fixo"></div>
+        <div><label for="idioma">Idioma</label>
+          <select id="idioma"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Logo e avatar</h2>
+      <div class="grid">
+        <div>
+          <label>Logo (SVG ou PNG transparente, versão para fundo escuro)</label>
+          <div class="row"><img class="thumb" id="pvLogo" alt="">
+            <input type="file" id="logo" accept="image/svg+xml,image/png,image/webp,image/jpeg" hidden>
+            <button id="btLogo">Enviar logo</button></div>
+          <div class="hint" id="hintLogo">O arquivo entra como está, sem filtro nem recorte.</div>
+        </div>
+        <div>
+          <label>Avatar (foto de perfil do preview)</label>
+          <div class="row"><img class="thumb round" id="pvAvatar" alt="">
+            <input type="file" id="avatar" accept="image/png,image/jpeg,image/webp" hidden>
+            <button id="btAvatar">Enviar avatar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fontes</h2>
+      <div class="grid">
+        <div><label for="par">Combinação pronta</label><select id="par"><option value="">Personalizada</option></select></div>
+        <div><label for="ftit">Fonte dos títulos</label><input type="text" id="ftit" list="gfl"></div>
+        <div><label for="fcor">Fonte do corpo</label><input type="text" id="fcor" list="gfl"></div>
+      </div>
+      <datalist id="gfl"></datalist>
+      <div class="hint">Qualquer fonte do Google Fonts, pelo nome exato.</div>
+    </section>
+
+    <section>
+      <h2>Paleta</h2>
+      <div class="swatches" id="sw"></div>
+      <div class="row" style="margin-top:12px"><button id="btDeriv">Derivar as outras da primária</button></div>
+      <div class="hint">Os slides são sempre em fundo escuro; "fundo" é a cor de base atrás das placas.</div>
+    </section>
+
+    <section>
+      <h2>Geração de imagens</h2>
+      <label for="gerador">Gerador padrão dos fundos e da imagem principal do slide 1</label>
+      <select id="gerador">
+        <option value="higgsfield">Higgsfield (conector no Claude Code)</option>
+        <option value="openai">API do GPT (OPENAI_API_KEY)</option>
+        <option value="nenhum">Nenhum — só placas padrão ou enviadas</option>
+      </select>
+    </section>
+  </main>
+
+  <aside class="side">
+    <section>
+      <h2>Prévia</h2>
+      <div class="pv" id="pv">
+        <img class="lg" id="pvLg" alt="">
+        <div class="body">
+          <span class="tag">Análise</span>
+          <h3>Headline do slide <span class="gold">em destaque</span></h3>
+          <p>Corpo de texto na fonte escolhida, sobre o fundo escuro do perfil.</p>
+          <span class="btn">Link na bio</span>
+        </div>
+        <div class="ft" id="pvFt"></div>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<div class="bar">
+  <button class="primary" id="btSalvar">Salvar perfil</button>
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const CORES = [["primaria","Primária"],["acento","Acento"],["escura","Escura"],["fundo","Fundo"],["ouro","Destaque"],["cinza","Texto"]];
+const CAMPOS = ["id","nome","handle","site","rodape","tagline","assinatura","cta_fixo","idioma"];
+const VAZIO = {id:"",nome:"",handle:"",site:"",rodape:"",tagline:"",assinatura:"",cta_fixo:"",idioma:"pt-BR",logo:"",avatar:"",
+  fontes:{titulo:"Montserrat",corpo:"Inter"},gerador_imagens:"higgsfield",
+  cores:{primaria:"#723030",acento:"#9E5555",escura:"#4A1E1E",fundo:"#0A0606",ouro:"#F2C94C",cinza:"#D9D9D9"}};
+let perfis = [], pares = [], atual = null, uploads = {logo:null, avatar:null}, logoUrl = "", idManual = false;
+
+function say(el, text, kind){ el.textContent = text || ""; el.className = "msg" + (kind ? " " + kind : ""); }
+function slug(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40); }
+function validHex(v){ return /^#[0-9a-fA-F]{6}$/.test(v); }
+async function api(path, body){
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const j = await r.json().catch(() => ({erro:"resposta inválida do painel"}));
+  if (!r.ok || j.erro) throw new Error(j.erro || ("erro " + r.status));
+  return j;
+}
+function fileToDataUrl(file){
+  return new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => no(new Error("não consegui ler o arquivo")); fr.readAsDataURL(file); });
+}
+
+function buildSwatches(){
+  const box = $("sw");
+  for (const [k, rot] of CORES){
+    const d = document.createElement("div");
+    const lab = document.createElement("label"); lab.textContent = rot; lab.htmlFor = "tx_" + k;
+    const row = document.createElement("div"); row.className = "sw";
+    const c = document.createElement("input"); c.type = "color"; c.id = "c_" + k; c.setAttribute("aria-label", rot);
+    const t = document.createElement("input"); t.type = "text"; t.id = "tx_" + k; t.maxLength = 7;
+    c.addEventListener("input", () => { t.value = c.value.toUpperCase(); preview(); });
+    t.addEventListener("input", () => { if (validHex(t.value)) { c.value = t.value; preview(); } });
+    row.append(c, t); d.append(lab, row); box.append(d);
+  }
+}
+function setCores(cores){ for (const [k] of CORES){ const v = cores && cores[k]; if (v && validHex(v)) { $("c_"+k).value = v; $("tx_"+k).value = v.toUpperCase(); } } }
+function getCores(){ const o = {}; for (const [k] of CORES) o[k] = $("c_"+k).value.toUpperCase(); return o; }
+
+function fill(p){
+  atual = p.id || null; uploads = {logo:null, avatar:null}; logoUrl = ""; idManual = !!p.id;
+  for (const k of CAMPOS) $(k).value = p[k] || "";
+  $("idioma").value = p.idioma || "pt-BR";
+  $("ftit").value = p.fontes.titulo; $("fcor").value = p.fontes.corpo;
+  $("gerador").value = p.gerador_imagens || "higgsfield";
+  setCores(p.cores); syncPar();
+  const v = "?v=" + Date.now();
+  setImg("logo", p.id && p.logo ? "/perfis/" + p.id + "/" + p.logo + v : "");
+  setImg("avatar", p.id && p.avatar ? "/perfis/" + p.id + "/" + p.avatar + v : "");
+  $("hintLogo").textContent = "O arquivo entra como está, sem filtro nem recorte.";
+  $("cands").replaceChildren(); say($("msgDet"), ""); say($("msg"), "");
+  drawList(); preview();
+}
+function setImg(kind, src){
+  const a = kind === "logo" ? [$("pvLogo"), $("pvLg")] : [$("pvAvatar")];
+  for (const el of a){ if (src) { el.src = src; el.style.visibility = "visible"; } else { el.removeAttribute("src"); el.style.visibility = "hidden"; } }
+}
+function drawList(){
+  const box = $("lista"); box.replaceChildren();
+  for (const p of perfis){
+    const b = document.createElement("button"); b.className = "chip" + (p.id === atual ? " on" : "");
+    b.textContent = p.id + " · @" + p.handle; b.onclick = () => fill(p); box.append(b);
+  }
+  const n = document.createElement("button"); n.className = "chip" + (atual ? "" : " on"); n.textContent = "+ Novo perfil";
+  n.onclick = () => fill(JSON.parse(JSON.stringify(VAZIO))); box.append(n);
+}
+function syncPar(){
+  const i = pares.findIndex(p => p[1] === $("ftit").value.trim() && p[2] === $("fcor").value.trim());
+  $("par").value = i >= 0 ? String(i) : "";
+}
+function preview(){
+  const c = getCores(), s = $("pv").style;
+  s.setProperty("--c-pr", c.primaria); s.setProperty("--c-ac", c.acento); s.setProperty("--c-dk", c.escura);
+  s.setProperty("--c-bg", c.fundo); s.setProperty("--c-go", c.ouro); s.setProperty("--c-gr", c.cinza);
+  const ft = $("ftit").value.trim() || "Montserrat", fb = $("fcor").value.trim() || "Inter";
+  s.setProperty("--f-t", "'" + ft.replace(/'/g,"") + "'"); s.setProperty("--f-b", "'" + fb.replace(/'/g,"") + "'");
+  const fams = [...new Set([ft, fb])].map(f => "family=" + encodeURIComponent(f).replace(/%20/g,"+") + ":wght@400;700;800").join("&");
+  const href = "https://fonts.googleapis.com/css2?" + fams + "&display=swap";
+  if ($("gf").getAttribute("href") !== href) $("gf").setAttribute("href", href);
+  const h = $("handle").value.trim().replace(/^@/,""), site = $("site").value.trim().replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
+  $("pvFt").textContent = $("rodape").value.trim() || [h ? "@" + h : "", site].filter(Boolean).join(" · ");
+}
+
+async function detectar(body){
+  say($("msgDet"), "Lendo…"); $("btUrl").disabled = $("btPrint").disabled = true;
+  try {
+    const r = await api("/api/detectar", body);
+    if (r.nome && !$("nome").value) $("nome").value = r.nome;
+    if (r.handle) $("handle").value = r.handle;
+    if (r.site && !$("site").value) $("site").value = r.site.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
+    if (r.fontes && r.fontes.titulo) $("ftit").value = r.fontes.titulo;
+    if (r.fontes && r.fontes.corpo) $("fcor").value = r.fontes.corpo;
+    if (r.cores && r.cores.primaria) setCores(r.cores);
+    if (r.logo_url && !uploads.logo){ logoUrl = r.logo_url; setImg("logo", r.logo_url); $("hintLogo").textContent = "Logo detectado no site. Será baixado ao salvar; confira se é a versão para fundo escuro."; }
+    if (!idManual && !$("id").value) $("id").value = slug($("handle").value || $("nome").value);
+    const box = $("cands"); box.replaceChildren();
+    for (const col of (r.candidatos && r.candidatos.cores) || []){
+      if (!validHex(col)) continue;
+      const b = document.createElement("button"); b.className = "cand"; b.style.background = col; b.title = col + " — usar como primária";
+      b.setAttribute("aria-label", "Usar " + col + " como primária");
+      b.onclick = () => { setCores({primaria: col}); derivar(); }; box.append(b);
+    }
+    syncPar(); preview();
+    say($("msgDet"), ["Sugestão aplicada. Confira os campos antes de salvar.", ...(r.avisos || [])].join("\n"), "ok");
+  } catch (e) { say($("msgDet"), "Não deu para detectar: " + e.message, "bad"); }
+  finally { $("btUrl").disabled = $("btPrint").disabled = false; }
+}
+async function derivar(){
+  try { const r = await api("/api/derivar?cor=" + encodeURIComponent($("c_primaria").value)); setCores(r.cores); preview(); }
+  catch (e) { say($("msg"), e.message, "bad"); }
+}
+async function salvar(){
+  const perfil = {fontes:{titulo:$("ftit").value.trim(), corpo:$("fcor").value.trim()}, cores:getCores(), gerador_imagens:$("gerador").value};
+  for (const k of CAMPOS) perfil[k] = $(k).value.trim();
+  perfil.id = slug(perfil.id || perfil.handle || perfil.nome);
+  if (!perfil.handle){ say($("msg"), "Informe o @usuario.", "bad"); $("handle").focus(); return; }
+  if (!perfil.id){ say($("msg"), "Informe o identificador do perfil.", "bad"); $("id").focus(); return; }
+  if (atual !== perfil.id && perfis.some(p => p.id === perfil.id) && !confirm("Já existe um perfil \"" + perfil.id + "\". Substituir?")) return;
+  $("btSalvar").disabled = true; say($("msg"), "Salvando…");
+  try {
+    const r = await api("/api/perfil", {perfil, logo: uploads.logo ? {dataurl: uploads.logo} : null,
+      avatar: uploads.avatar ? {dataurl: uploads.avatar} : null, logo_url: uploads.logo ? "" : logoUrl});
+    const j = await api("/api/perfis"); perfis = j.perfis;
+    fill(perfis.find(p => p.id === r.perfil.id) || r.perfil);
+    say($("msg"), "Perfil \"" + r.perfil.id + "\" salvo." + (r.perfil.logo ? "" : " Falta o logo."), r.perfil.logo ? "ok" : "bad");
+  } catch (e) { say($("msg"), "Não salvou: " + e.message, "bad"); }
+  finally { $("btSalvar").disabled = false; }
+}
+
+async function init(){
+  buildSwatches();
+  for (const [inp, bt, kind] of [["logo","btLogo","logo"],["avatar","btAvatar","avatar"]]){
+    $(bt).onclick = () => $(inp).click();
+    $(inp).onchange = async () => { const f = $(inp).files[0]; if (!f) return;
+      if (f.size > 8e6){ say($("msg"), "Arquivo acima de 8 MB.", "bad"); return; }
+      uploads[kind] = await fileToDataUrl(f); setImg(kind, uploads[kind]); if (kind === "logo") logoUrl = ""; };
+  }
+  $("btPrint").onclick = () => $("print").click();
+  $("print").onchange = async () => { const f = $("print").files[0]; if (f) detectar({imagem: await fileToDataUrl(f)}); $("print").value = ""; };
+  $("btUrl").onclick = () => { const u = $("url").value.trim(); if (!u){ say($("msgDet"), "Cole a URL do site.", "bad"); return; } detectar({url: u}); };
+  $("url").addEventListener("keydown", e => { if (e.key === "Enter") $("btUrl").click(); });
+  $("btDeriv").onclick = derivar; $("btSalvar").onclick = salvar;
+  $("id").addEventListener("input", () => { idManual = true; });
+  for (const k of ["handle","site","rodape","ftit","fcor"]) $(k).addEventListener("input", () => { if (k === "ftit" || k === "fcor") syncPar(); preview(); });
+  $("par").onchange = () => { const p = pares[+$("par").value]; if ($("par").value !== "" && p){ $("ftit").value = p[1]; $("fcor").value = p[2]; preview(); } };
+  try {
+    const j = await api("/api/perfis"); perfis = j.perfis; pares = j.pares;
+    pares.forEach((p, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = p[0] + " — " + p[1] + " + " + p[2]; $("par").append(o); });
+    for (const f of [...new Set(pares.flatMap(p => [p[1], p[2]]))]){ const o = document.createElement("option"); o.value = f; $("gfl").append(o); }
+    fill(perfis[0] || JSON.parse(JSON.stringify(VAZIO)));
+  } catch (e) { say($("msg"), "Painel sem resposta: " + e.message, "bad"); }
+}
+init();
+</script>
+</body>
+</html>

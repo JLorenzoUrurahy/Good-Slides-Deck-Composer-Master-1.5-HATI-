@@ -1,0 +1,15 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+
+# saida pesada de cada carrossel (roteiro.json, imagens.json e legenda ficam versionados)
+carrosseis/*/png/
+carrosseis/*/fundos/
+carrosseis/*/fundos-brutos/
+carrosseis/*/carrossel.html
+carrosseis/*/contact-*.png
+tests/_out/
