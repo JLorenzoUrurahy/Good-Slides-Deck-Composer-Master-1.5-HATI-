@@ -29,7 +29,8 @@ Os gates existem porque o João revisa e redireciona. Entre os gates, execute co
    diferente.
    - padrão → `references/fundos-padrao.md`
    - enviadas → aguarde, gere o contact sheet e proponha o mapeamento
-   - geradas → `references/geracao-imagens.md` (gate de custo e de aprovação das imagens)
+   - geradas → `references/geracao-imagens.md`. No gate de custo, ofereça sempre as três opções:
+     **todas**, **capa + uma placa padrão para os slides seguintes**, ou **só os prompts**.
 6. **GATE 2 — imagens de conteúdo.** Pergunte exatamente:
    "Tem imagem de conteúdo pra entrar além dos fundos? Foto de operação, print, produto, documento,
    gráfico, retrato. Se tiver, manda com uma linha dizendo o que é cada uma e em qual slide entra.

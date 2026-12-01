@@ -1,0 +1,127 @@
+{
+  "biblioteca": "fundos padrao",
+  "definida_por": "Joao Ururahy",
+  "perfil": "joao-instagram",
+  "gerador": "higgsfield",
+  "modelo": "gpt_image_2_6",
+  "params": {
+    "aspect_ratio": "4:5",
+    "resolution": "2k",
+    "quality": "medium"
+  },
+  "saida": "1122x1402",
+  "imagens": [
+    {
+      "arquivo": "fundo-01-artico-globo.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "a dark globe turned to the Arctic and Greenland, cracked sea ice, faint engraved latitude lines",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a dark globe turned to the Arctic and Greenland, cracked sea ice, faint engraved latitude lines. Composition: the globe sits in the upper right; faint dark graticule lines drift across the upper left; a low band of broken ice runs along the bottom edge; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-02-oriente-medio-petroleo.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "a shaded relief map of the Middle East with offshore oil platforms and a squat storage tank",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a shaded relief map of the Middle East with offshore oil platforms and a squat storage tank. Composition: the relief and the platforms sit in the upper right; the tank and a dark waterline sit along the bottom edge; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-03-diplomacia-bandeiras.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "rows of unmarked dark ceremonial flags on poles, a faint engraved world map, a colonnaded institutional facade",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: rows of unmarked dark ceremonial flags on poles, a faint engraved world map, a colonnaded institutional facade. Composition: the flags and the facade sit along the bottom edge; a thin metallic gold rule crosses the very top and the very bottom; the map is a faint watermark behind the center; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-04-rotas-maritimas-navio.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "a dark engraved map of Africa, Europe and Asia with thin gold shipping routes, and a loaded container ship",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a dark engraved map of Africa, Europe and Asia with thin gold shipping routes, and a loaded container ship. Composition: a dark compass rose sits low in the upper left; the routes arc across the upper right; the container ship sits along the bottom edge; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-05-globo-eurasia-africa.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "a metallic gold wireframe globe turned to Europe, Africa and Asia",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a metallic gold wireframe globe turned to Europe, Africa and Asia. Composition: the globe sits in the lower left and bleeds off the left edge; a faint gold meridian arc runs down the right side; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-06-rio-noturno-arcos.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "Rio de Janeiro at night: Sugarloaf, the lit Christ the Redeemer statue far off on its ridge, and the Lapa Arches",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: Rio de Janeiro at night: Sugarloaf, the lit Christ the Redeemer statue far off on its ridge, and the Lapa Arches. Composition: the arches sit low in the upper left as a dark silhouette; the bay, Sugarloaf and the distant statue sit along the bottom edge; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-07-abstrato-marmore-moldura.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "black marble with fine gold veining, overlapping geometric planes and a thin inset gold frame",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: black marble with fine gold veining, overlapping geometric planes and a thin inset gold frame. Composition: the marble planes sit along the left and right sides and the bottom edge; the thin frame traces the outer border; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-08-drone-radar.png",
+      "tipo": "fundo",
+      "logo": "dir",
+      "sujeito": "a matte quadcopter drone at rest on a dark surface, a parabolic radar dish, and faint etched circuit traces",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a matte quadcopter drone at rest on a dark surface, a parabolic radar dish, and faint etched circuit traces. Composition: the radar dish sits in the upper left; the drone sits in the lower right; the circuit traces are a faint pattern along the bottom edge; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-right corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-09-eua-capitolio.png",
+      "tipo": "fundo",
+      "logo": "dir",
+      "sujeito": "a dark furled United States flag with its fifty stars and thirteen stripes correct, a globe turned to the Americas, and a neoclassical domed capitol building",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a dark furled United States flag with its fifty stars and thirteen stripes correct, a globe turned to the Americas, and a neoclassical domed capitol building. Composition: the flag sits in the upper left; the capitol dome and the globe sit along the bottom edge; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-right corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-10-rio-mapa-relevo-bussola.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "a shaded relief map of Rio de Janeiro with a thin gold route line drawn across it, and a brass compass",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a shaded relief map of Rio de Janeiro with a thin gold route line drawn across it, and a brass compass. Composition: the compass sits in the upper right; the relief map and the route sit along the bottom edge; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-11-rio-entardecer-kimono.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "Rio de Janeiro at dusk seen past the dark collar and lapel of a jiu-jitsu gi worn by a figure seen from behind",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: Rio de Janeiro at dusk seen past the dark collar and lapel of a jiu-jitsu gi worn by a figure seen from behind. Composition: the gi collar sits along the bottom edge; a soft gold arc of dusk light curves through the upper right; no face is visible; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-12-kimono-faixa-geometrico.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "a black jiu-jitsu gi with a brown belt tied at the waist, against brushed metallic planes",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a black jiu-jitsu gi with a brown belt tied at the waist, against brushed metallic planes. Composition: the gi and the belt knot sit in the lower left; the metal planes run down the right side; the figure is cropped at the torso with no face visible; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-13-drone-topo-rio.png",
+      "tipo": "fundo",
+      "logo": "dir",
+      "sujeito": "a quadcopter drone seen from directly above, and the coastline of Rio de Janeiro far below",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a quadcopter drone seen from directly above, and the coastline of Rio de Janeiro far below. Composition: the drone sits in the upper left; the city and coastline sit along the bottom edge as a dark aerial plate; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-right corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-14-faixa-marrom-kimono.png",
+      "tipo": "fundo",
+      "logo": "esq",
+      "sujeito": "the tied knot of a brown jiu-jitsu belt over the folded lapels of a black gi, close and tactile",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: the tied knot of a brown jiu-jitsu belt over the folded lapels of a black gi, close and tactile. Composition: the knot and the lapels sit along the bottom edge; the weave fades into darkness toward the top; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-left corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-15-kimono-rio-mapa-drone.png",
+      "tipo": "fundo",
+      "logo": "dir",
+      "sujeito": "the dark sleeve and lapel of a jiu-jitsu gi, an engraved map of Rio de Janeiro with a thin gold route, and a small quadcopter drone",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: the dark sleeve and lapel of a jiu-jitsu gi, an engraved map of Rio de Janeiro with a thin gold route, and a small quadcopter drone. Composition: the drone sits in the upper left; the gi lapel and the map with its route sit along the bottom edge; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-right corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    },
+    {
+      "arquivo": "fundo-16-kimono-rio-drone-hud.png",
+      "tipo": "fundo",
+      "logo": "dir",
+      "sujeito": "a black jiu-jitsu gi with a brown belt, the Rio de Janeiro skyline at night, and a quadcopter drone framed by a thin gold targeting reticle",
+      "prompt": "Dark cinematic editorial background plate, vertical 4:5. Near-black base with restrained metallic gold accents and a faint tint of #723030 oxblood. Subject: a black jiu-jitsu gi with a brown belt, the Rio de Janeiro skyline at night, and a quadcopter drone framed by a thin gold targeting reticle. Composition: the drone and its reticle sit in the upper right; the gi and the belt sit in the lower left; the skyline is a faint dark band along the bottom edge; The center and the lower-middle of the frame are clean, dark, low-detail negative space reserved for text. The top-right corner is dark and empty. Low-key lighting, fine detail only at the edges. Photorealistic, premium, analytical mood. No text, no letters, no numbers, no watermark, no logos, no user interface, no people's faces."
+    }
+  ]
+}

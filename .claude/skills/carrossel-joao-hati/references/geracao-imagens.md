@@ -27,7 +27,18 @@ Antes de gerar, escreva `imagens.json` na pasta do carrossel. Serve para os dois
 
 ## Gates
 
-1. **Custo.** Diga quantas imagens são e o custo estimado antes de gerar. Só gere depois do "ok".
+1. **Custo.** Nunca gere antes de oferecer. Diga o preço unitário, o saldo atual e ofereça
+   **sempre estas três opções**, com o custo de cada uma:
+
+   | Opção | O que gera | Custo |
+   |---|---|---|
+   | 1) Todas | uma imagem para cada item do `imagens.json` | unitário × nº de imagens |
+   | 2) Capa + placa padrão | só a imagem do slide 1 (ou a placa de capa) e **uma** placa que se repete nos slides seguintes | unitário × 2 |
+   | 3) Só os prompts | nada é gerado; o `imagens.json` fica escrito com os prompts prontos | 0 |
+
+   Na opção 2, diga quais duas imagens entram e qual placa vai se repetir. Se o João não escolher,
+   pergunte de novo com as três; não decida por ele e não gere "só para mostrar".
+   Só gere depois do "ok", e gere exatamente a opção escolhida.
 2. **Aprovação.** Depois de gerar e pré-compor, mostre o contact sheet com o mapeamento
    imagem → slide. Para trocar, pergunte uma por vez. Imagem reprovada: ajuste o sujeito e gere de
    novo, avisando o custo adicional.
