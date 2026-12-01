@@ -1,0 +1,4 @@
+pillow>=10
+playwright>=1.44
+# opcional, para abrir imagens AVIF:
+# pillow-avif-plugin
